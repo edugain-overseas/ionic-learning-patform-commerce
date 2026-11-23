@@ -5,6 +5,7 @@ import { groupByKey } from "../utils/groupByKey";
 import { useUser } from "./UserContext";
 import { useToast } from "../hooks/useToast";
 import { Capacitor } from "@capacitor/core";
+import { trackAddToCart } from "../utils/analytics";
 
 export interface ItemType {
   id: number;
@@ -34,30 +35,38 @@ export const BasketProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const categories = coursesInterface?.categories;
 
   const toggleItemToBasket = (id: number) => {
-    setItems((prev) => {
-      if (prev.find((item) => id === item.id)) {
-        return prev.filter((item) => item.id !== id);
-      } else {
-        const categoryId = courses?.find(
-          (course) => course.id === id,
-        )?.category_id;
+  const isInBasket = items.some((item) => item.id === id);
 
-        if (categoryId) {
-          return [
-            {
-              id,
-              confirmed: true,
-              categoryId: categoryId,
-              subItems: [],
-            },
-            ...prev,
-          ];
-        } else {
-          return prev;
-        }
+  setItems((prev) => {
+    if (prev.find((item) => id === item.id)) {
+      return prev.filter((item) => item.id !== id);
+    } else {
+      const categoryId = courses?.find(
+        (course) => course.id === id,
+      )?.category_id;
+
+      if (categoryId) {
+        return [
+          {
+            id,
+            confirmed: true,
+            categoryId: categoryId,
+            subItems: [],
+          },
+          ...prev,
+        ];
+      } else {
+        return prev;
       }
-    });
-  };
+    }
+  });
+
+  // GA4 tracking for add_to_cart event when user adds a course to the basket
+  if (!isInBasket) {
+    const course = courses?.find((c) => c.id === id);
+    if (course?.category_id) trackAddToCart(course);
+  }
+};
 
   const toggleConfirmItem = (id: number) => {
     setItems((prev) =>

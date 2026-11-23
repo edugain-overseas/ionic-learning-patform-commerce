@@ -68,6 +68,8 @@ export const setupInterceptors = (
         original.headers.Authorization = `Bearer ${token}`;
         return instance(original);
       } catch (refreshError) {
+        console.log(refreshError);
+        
         return Promise.reject(refreshError);
       }
     },

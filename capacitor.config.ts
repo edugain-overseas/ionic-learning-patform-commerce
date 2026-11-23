@@ -18,6 +18,12 @@ const config: CapacitorConfig = {
       androidScaleType: "CENTER_CROP",
       backgroundColor: "#5F1314",
     },
+    CapacitorCookies: {
+      enabled: true,
+    },
+    CapacitorHttp: {
+      enabled: true,
+    },
   },
 };
 

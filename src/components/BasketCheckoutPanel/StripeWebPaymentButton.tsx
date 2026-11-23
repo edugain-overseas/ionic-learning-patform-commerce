@@ -1,6 +1,7 @@
 import { FC, useEffect, useState } from "react";
 import {
   loadStripe,
+  StripeExpressCheckoutElementClickEvent,
   StripeExpressCheckoutElementOptions,
 } from "@stripe/stripe-js";
 import {
@@ -18,6 +19,7 @@ import { useCourses } from "../../context/CoursesContext";
 import { useAuthUi } from "../../context/AuthUIContext";
 import { useToast } from "../../hooks/useToast";
 import { remToPx } from "../../utils/pxToRem";
+import { trackBeginCheckout, trackPurchase } from "../../utils/analytics";
 import CheckoutBtn from "./CheckoutBtn";
 import CommonButton from "../CommonButton/CommonButton";
 import Spinner from "../Spinner/Spinner";
@@ -100,14 +102,23 @@ const CheckoutForm = ({ onSuccess }: { onSuccess: () => Promise<void> }) => {
 
 const ExpressCheckoutInner = ({
   onSuccess,
+  onStart,
   setIsExpressAvailable,
 }: {
   onSuccess: () => Promise<void>;
+  onStart: () => void;
   setIsExpressAvailable: (avail: boolean) => void;
 }) => {
   const stripe = useStripe();
   const elements = useElements();
   const [present] = useToast();
+
+  const handleExpressClick = (
+    event: StripeExpressCheckoutElementClickEvent,
+  ) => {
+    onStart();
+    event.resolve();
+  };
 
   const handleExpressConfirm = async () => {
     if (!stripe || !elements) return;
@@ -135,6 +146,7 @@ const ExpressCheckoutInner = ({
   return (
     <ExpressCheckoutElement
       options={expressCheckoutElementOptions}
+      onClick={handleExpressClick}
       onConfirm={handleExpressConfirm}
       onLoadError={(e) => console.log("ExpressCheckout error", e)}
       onReady={(e) => {
@@ -167,12 +179,37 @@ const StripeWebPaymentButton: FC = () => {
 
   const accessToken = useUser()?.user.accessToken;
 
+  const getCheckoutCourses = () =>
+    coursesInterface?.courses?.filter(({ id }) => items?.includes(id)) ?? [];
+
+  // GA4 tracking for begin_checkout event when user starts the checkout process
+  const trackCheckoutStart = () => {
+    const checkoutCourses = getCheckoutCourses();
+    if (!checkoutCourses.length) return;
+    const total = checkoutCourses.reduce((sum, c) => sum + Number(c.price), 0);
+    trackBeginCheckout(checkoutCourses, total);
+  };
+
   const handleSuccessPayment = async () => {
     setIsLoading(true);
     try {
       await instance.post(
         `/stripe/course-subscribe/app?payment_intent=${clientSecret}`,
       );
+
+      // GA4 tracking for purchase event when user successfully completes the payment
+      const paymentIntentId = clientSecret?.split("_secret_")[0];
+      if (paymentIntentId) {
+        const trackedKey = `purchase_tracked_${paymentIntentId}`;
+        if (!localStorage.getItem(trackedKey)) {
+          localStorage.setItem(trackedKey, "1");
+          trackPurchase({
+            orderId: paymentIntentId,
+            courses: getCheckoutCourses(),
+          });
+        }
+      }
+
       basketInterface?.clearBasket();
       await coursesInterface?.getAllCourses();
       await userInterface?.getUser();
@@ -187,11 +224,13 @@ const StripeWebPaymentButton: FC = () => {
 
   const handleCheckoutBtnClick = () => {
     if (accessToken && studentId) {
+      trackCheckoutStart();
       setIsOpenModal(true);
       return;
     }
     authUiInterface?.openAuthUI("sing-up");
     authUiInterface?.setSuccessAuthCallback(() => {
+      trackCheckoutStart();
       setIsOpenModal(true);
     });
   };
@@ -249,6 +288,7 @@ const StripeWebPaymentButton: FC = () => {
           <Elements stripe={stripePromise} options={{ clientSecret }}>
             <div style={{ display: isExpressAvailable ? "block" : "none" }}>
               <ExpressCheckoutInner
+                onStart={trackCheckoutStart}
                 onSuccess={handleSuccessPayment}
                 setIsExpressAvailable={setIsExpressAvailable}
               />

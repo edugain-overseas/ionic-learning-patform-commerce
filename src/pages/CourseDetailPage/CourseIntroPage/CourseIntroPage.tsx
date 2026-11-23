@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IonContent, IonIcon, IonPage } from "@ionic/react";
 import { useParams } from "react-router";
 import { motion } from "motion/react";
@@ -7,6 +7,7 @@ import { serverName } from "../../../http/server";
 import { useUser } from "../../../context/UserContext";
 import { clamp } from "../../../utils/clamp";
 import { hoursFloatToHoursAndMinutes } from "../../../utils/formatTime";
+import { trackViewItem } from "../../../utils/analytics";
 import laptop from "../../../assets/icons/laptop.svg";
 import clock from "../../../assets/icons/clock.svg";
 import award from "../../../assets/icons/award.svg";
@@ -47,6 +48,12 @@ const CourseIntroPage: React.FC = () => {
   );
 
   const duration = hoursFloatToHoursAndMinutes(course?.c_duration);
+
+  //GA4 tracking for view_item event when user opens the course intro page
+  useEffect(() => {
+    if (course) trackViewItem(course);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course?.id]);
 
   return (
     <IonPage className="primaryPage">
