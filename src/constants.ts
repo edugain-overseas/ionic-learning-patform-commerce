@@ -1,5 +1,3 @@
-import certificate from "./assets/images/certificate-sample.png";
-
 export interface CategoryTypes {
   id: number;
   description: string;
@@ -62,50 +60,6 @@ export const courses: courseTypes[] = [
     intro_text:
       "Nullam ex ante, dignissim in elit eget, iaculis auctor lacus. Integer eu rutrum quam. Integer diam mauris, hendrerit quis fermentum vehicula, sagittis sit amet ligula. Sed laoreet commodo ullamcorper",
     icons: [],
-  },
-];
-
-export const certificates = [
-  {
-    name: "Certificate 1",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-  {
-    name: "Certificate 2",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-  {
-    name: "Certificate 3",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-  {
-    name: "Certificate 4",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-  {
-    name: "Certificate 5",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-  {
-    name: "Certificate 6",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-  {
-    name: "Certificate 7",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-  {
-    name: "Certificate 8",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-  {
-    name: "Certificate 9",
-    images: [{ src: certificate }, { src: certificate }],
-  },
-
-  {
-    name: "Certificate 10",
-    images: [{ src: certificate }, { src: certificate }],
   },
 ];
 

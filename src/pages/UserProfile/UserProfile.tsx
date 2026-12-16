@@ -1,6 +1,7 @@
 import { IonContent, IonModal, IonPage } from "@ionic/react";
 import React, { useEffect, useRef, useState } from "react";
 import { useUser } from "../../context/UserContext";
+import { useToast } from "../../hooks/useToast";
 import Header from "../../components/Header/Header";
 import SheetModalAuto from "../../components/SheetModalAuto/SheetModalAuto";
 import EditProfileData from "../../components/EditProfileData/EditProfileData";
@@ -15,7 +16,6 @@ import styles from "./UserProfile.module.scss";
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/pagination";
-import { useToast } from "../../hooks/useToast";
 
 const UserProfile: React.FC = () => {
   const pageRef = useRef(null);

@@ -3,7 +3,6 @@ import {
   IonContent,
   IonIcon,
   IonPage,
-  IonRippleEffect,
   IonSegment,
   IonSegmentButton,
   ScrollDetail,
@@ -19,18 +18,17 @@ import { useBasket } from "../../context/BasketContext";
 import { useFilter } from "../../hooks/useCategoryDetailPageFilter";
 import { remToPx } from "../../utils/pxToRem";
 import { changeStausBarTheme } from "../../hooks/useStatusBar";
-import { serverName } from "../../http/server";
-import categoryContrastIcon from "../../assets/icons/category-contrast.svg";
+import categoryIcon from "../../assets/icons/categoryIcons/suitecase.svg";
 import basketIcon from "../../assets/icons/nav/basket.svg";
 import Header from "../../components/Header/Header";
 import CourseItem from "../../components/CourseItem/CourseItem";
 import PageRefresher from "../../components/PageRefresher/PageRefresher";
 import ProgressBar from "../../components/ProgressBar/ProgressBar";
 import CommonButton from "../../components/CommonButton/CommonButton";
+import CommonInternalLink from "../../components/CommonInternalLink/CommonInternalLink";
 import styles from "./CategoryDetailPage.module.scss";
-import { Link } from "react-router-dom";
 
-const MAX_SCROLL_VALUE = 91;
+const MAX_SCROLL_VALUE = 124;
 const MY_STUDY_MAX_SCROLL_VALUE = 162;
 
 const CategoryDetailPage: React.FC = () => {
@@ -39,7 +37,6 @@ const CategoryDetailPage: React.FC = () => {
   const bottomInnerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLSpanElement>(null);
   const router = useIonRouter();
-  // const accessToken = useUser()?.user.accessToken;
   const basketInterface = useBasket();
 
   const tab = router.routeInfo.tab;
@@ -196,11 +193,9 @@ const CategoryDetailPage: React.FC = () => {
       </span>
     ),
     secondary: true,
-    left: [{ name: "back" }, { name: "list-style" }],
+    left: [{ name: "back" }],
     right: [{ name: "notification" }, { name: "user" }],
   };
-
-  const categoryIconPath = category?.icons.find((icon) => !icon.is_main)?.path;
 
   return (
     <IonPage className={styles.papeWrapper}>
@@ -222,14 +217,8 @@ const CategoryDetailPage: React.FC = () => {
         <div className={styles.topContentWrapper} ref={topContentRef}>
           <div className={styles.topScaler}>
             <div className={styles.pageTitle}>
-              <div className={styles.categoryImage}>
-                <img
-                  src={
-                    categoryIconPath
-                      ? `${serverName}/${categoryIconPath}`
-                      : categoryContrastIcon
-                  }
-                />
+              <div className={styles.categoryIconContainer}>
+                <IonIcon src={categoryIcon} />
               </div>
               <div className={styles.categoryTitle}>
                 <h3>{category?.title}</h3>
@@ -260,20 +249,18 @@ const CategoryDetailPage: React.FC = () => {
                 />
               </div>
             ) : (
-              <>
-                <CommonButton
-                  label={isAllCoursesInBasket ? "Open" : "Buy all"}
-                  icon={<IonIcon src={basketIcon} />}
-                  block={true}
-                  height={32}
-                  className={styles.buyAllBtn}
-                  onClick={
-                    isAllCoursesInBasket
-                      ? handleOpenNavigateToBasket
-                      : buyAllCourses
-                  }
-                />
-              </>
+              <CommonButton
+                label={isAllCoursesInBasket ? "Open" : "Buy all"}
+                icon={<IonIcon src={basketIcon} />}
+                block={true}
+                height={32}
+                className={styles.buyAllBtn}
+                onClick={
+                  isAllCoursesInBasket
+                    ? handleOpenNavigateToBasket
+                    : buyAllCourses
+                }
+              />
             )}
           </div>
           {isMyStudyTab && (
@@ -319,17 +306,16 @@ const CategoryDetailPage: React.FC = () => {
             </div>
             <ul className={styles.coursesList}>
               {handleFilterCourses()?.map((course) => (
-                <CourseItem course={course} key={course.id} />
+                <CourseItem key={course.id} course={course} />
               ))}
             </ul>
             {!isMyStudyTab && (
-              <Link
+              <CommonInternalLink
                 to="/courses"
-                className={`${styles.categoriesLink} ion-activatable`}
-              >
-                <span>View Categories</span>
-                <IonRippleEffect></IonRippleEffect>
-              </Link>
+                text="View all courses"
+                bgVariant="dark"
+                className={styles.categoriesLink}
+              />
             )}
           </div>
         </div>

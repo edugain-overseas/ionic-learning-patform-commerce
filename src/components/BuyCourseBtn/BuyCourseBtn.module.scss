@@ -1,18 +1,13 @@
 .buyCourseBtn {
   color: var(--ion-color-primary-contrast);
   transition: all var(--custom-tr-time-mid);
+  padding: 4rem 8rem;
+
   span {
-    font-size: 14rem;
-    font-weight: 500;
+    font-size: 9rem;
+    line-height: 16rem;
+    font-weight: 600;
   }
-}
-
-.bgRed {
-  background-color: var(--ion-color-primary);
-}
-
-.bgBlue {
-  background-color: var(--ion-color-light);
 }
 
 .basketIcon {

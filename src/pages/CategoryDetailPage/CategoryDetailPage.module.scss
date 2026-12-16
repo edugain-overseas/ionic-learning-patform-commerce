@@ -11,16 +11,13 @@
 }
 
 .topContentWrapper {
-  padding: 4rem 18rem 14rem;
+  padding: 12rem 18rem 16rem;
   color: var(--ion-color-primary-contrast);
   position: relative;
   width: 100%;
 }
 
 .topScaler {
-  display: flex;
-  flex-direction: column;
-  gap: 18rem;
   transform: scale(calc(1 - var(--hide-coefficient) * 0.3));
   opacity: calc(1 - var(--hide-coefficient));
 }
@@ -38,43 +35,43 @@
 
 .pageTitle {
   display: flex;
-  gap: 14rem;
+  gap: 8rem;
   align-items: center;
   position: relative;
-  height: 62rem;
+  margin-bottom: 16rem;
 
-  &::after {
-    content: "";
-    position: absolute;
-    left: 56rem;
-    top: 0;
-    height: 100%;
-    width: 1rem;
-    border-radius: 4rem;
-    background-color: var(--ion-color-primary-contrast);
-  }
-
-  .categoryImage {
-    display: block;
-    width: 52rem;
-    height: 52rem;
+  .categoryIconContainer {
+    width: 48rem;
+    height: 48rem;
     flex-shrink: 0;
-    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8rem;
+    border: 1.6rem solid var(--ion-color-primary-shade);
+    background: var(--ion-color-primary-tint);
+
+    ion-icon {
+      font-size: 25.6rem;
+      color: var(--ion-color-primary-contrast);
+    }
   }
 
   .categoryTitle {
     flex-grow: 1;
     h3 {
-      margin: 0;
-      font-size: 20rem;
-      line-height: 1.1;
+      font-size: 15rem;
+      font-style: normal;
       font-weight: 600;
+      line-height: 16rem;
+      margin: 0;
       margin-bottom: 6rem;
     }
 
     p {
-      font-size: 10rem;
-      font-weight: 400;
+      font-size: 9rem;
+      font-weight: 600;
+      line-height: 10rem;
 
       b {
         font-weight: 600;
@@ -191,7 +188,7 @@
 .coursesList {
   display: flex;
   flex-direction: column;
-  gap: 16rem;
+  gap: 8rem;
 }
 
 div.contentFallbackContainer {
@@ -209,12 +206,12 @@ div.contentFallbackContainer {
 }
 
 .buyAllBtn {
-  font-size: 16rem;
-  font-weight: 500;
+  font-size: 13rem;
+  font-weight: 600;
   color: var(--ion-color-dark);
 
   ion-icon {
-    font-size: 20rem;
+    font-size: 16rem;
   }
 }
 
@@ -232,7 +229,7 @@ div.contentFallbackContainer {
   color: var(--ion-color-dark);
 
   span {
-    font-size: 16rem;
-    font-weight: 500;
+    font-size: 13rem;
+    font-weight: 600;
   }
 }
