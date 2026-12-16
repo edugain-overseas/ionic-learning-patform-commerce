@@ -1,11 +1,11 @@
 .wrapper {
   display: flex;
   align-items: center;
-  gap: 8rem;
-  min-height: 1.8em;
+  gap: 6rem;
+  min-height: 14rem;
 
   & * {
-    font-size: 14rem;
+    font-size: 13rem;
   }
 }
 
@@ -13,33 +13,22 @@
   display: flex;
   gap: 4rem;
   align-items: center;
-  color: var(--ion-color-light);
-
-  .dollarSign {
-    font-size: 23rem;
-    font-weight: 500;
-  }
 }
 
-.info {
+.text {
   display: flex;
   flex-direction: column;
-
-  .label {
-    margin-inline-start: 1rem;
-    font-size: 7rem;
-    font-weight: 500;
-  }
+  color: var(--ion-color-light);
 
   .value {
-    font-weight: 500;
+    font-weight: 700;
+    line-height: 14rem;
   }
 }
 
 .oldPriceWrapper {
-  color: var(--ion-color-medium);
-
   .value {
+    color: rgba(192, 192, 192, 0.5);
     text-decoration-line: line-through;
   }
 }

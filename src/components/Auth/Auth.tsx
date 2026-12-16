@@ -7,6 +7,7 @@ import singInIcon from "../../assets/icons/auth/sing-in.svg";
 import EqualSpaceContainer from "../EqualSpaceContainer/EqualSpaceContainer";
 import CommonButton from "../CommonButton/CommonButton";
 import styles from "./Auth.module.scss";
+import BottomDrawer from "../BottomDrawer/BottomDrawer";
 
 type AuthPropsType = {
   containerClassname?: string;
@@ -22,11 +23,7 @@ const Auth: FC<AuthPropsType> = ({ containerClassname = "", hidden }) => {
   return (
     <>
       {!accessToken && isUserReady && (
-        <div
-          className={`${styles.authPanel} ${
-            hidden ? styles.hidden : ""
-          } ${containerClassname}`}
-        >
+        <BottomDrawer hidden={hidden} className={containerClassname}>
           <EqualSpaceContainer
             leftItem={
               <CommonButton
@@ -54,7 +51,7 @@ const Auth: FC<AuthPropsType> = ({ containerClassname = "", hidden }) => {
             }
             containerClassname={styles.authButtonsWrapper}
           />
-        </div>
+        </BottomDrawer>
       )}
     </>
   );

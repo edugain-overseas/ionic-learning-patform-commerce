@@ -6,33 +6,59 @@
   position: relative;
   color: var(--ion-color-light);
   width: 100%;
-  padding: 8rem;
+  padding: 6rem;
   padding-bottom: 12rem;
   background-color: var(--custom-bg-rgba-secondary);
   border-radius: var(--custom--border-radius-primary);
   box-shadow: var(--custom-box-shadow-primary);
 
   &.row {
-    padding: 10rem;
-    padding-left: 20rem;
-    position: relative;
+    padding: 8rem 12rem 8rem 8rem;
 
-    &::before {
-      content: "";
-      position: absolute;
-      top: 10rem;
-      bottom: 10rem;
-      left: 8rem;
-      width: 4rem;
+    .content {
+      display: flex;
+      width: 100%;
+      gap: 12rem;
+    }
 
-      border-radius: var(--custom--border-radius-primary);
-      background: var(--custom-bg-rgba-fourth);
-      box-shadow: var(--custom-box-shadow-secondary-inset);
+    .courseAvatarWrapper {
+      width: 100rem;
+      aspect-ratio: 1;
+      margin-bottom: 0;
+      flex-shrink: 0;
     }
 
     .courseInfo,
     .progress {
       padding: 0;
+    }
+
+    .courseInfo {
+      flex-grow: 1;
+    }
+
+    .courseTitle {
+      margin-bottom: 8rem;
+    }
+
+    .categoryInfo {
+      margin-bottom: 12rem;
+    }
+
+    .categoryTitle {
+      color: #c0c0c0;
+      font-size: 11rem;
+      line-height: 14rem;
+    }
+
+    .brandTints {
+      display: none;
+    }
+
+    .saleBadleContainer {
+      top: 16rem;
+      left: 16rem;
+      right: auto;
     }
   }
 }
@@ -43,15 +69,15 @@
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  padding: 4rem;
-  margin-bottom: 8rem;
+  padding: 2rem;
+  margin-bottom: 4rem;
   border-radius: var(--custom--border-radius-primary);
 
   &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: var(--custom-bg-rgba-secondary);
+    background-color: rgba(255, 255, 255, 0.8);
     z-index: 1;
   }
   .imageWrapper {
@@ -74,23 +100,23 @@
 }
 
 .courseInfo {
-  padding-inline: 4rem;
+  padding-inline: 6rem;
   color: var(--ion-color-dark);
 }
 
 .courseTitle {
   margin: 0;
-  margin-bottom: 8rem;
-  font-size: 14rem;
+  margin-bottom: 4rem;
+  font-size: 13rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 16rem;
 
   display: flex;
   align-items: center;
 
   height: calc(2em * 1.2);
-  min-height: calc(2em * 1.2);
-  max-height: calc(2em * 1.2);
+  min-height: calc(2em * 1.23);
+  max-height: calc(2em * 1.23);
   overflow: hidden;
 
   span {
@@ -99,6 +125,31 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
     width: 100%;
+  }
+}
+
+.categoryInfo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rem;
+
+  .brandTints {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    margin-inline: 1rem 4rem;
+
+    border-radius: 1rem;
+    border: 0.5rem solid var(--brand-lightest);
+    background: var(--brand-light);
+  }
+
+  .categoryTitle {
+    color: var(--ion-color-medium-shade);
+    font-size: 9rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 10rem;
   }
 }
 
@@ -117,4 +168,22 @@
   display: flex;
   align-items: center;
   gap: 8rem;
+}
+
+.saleBadleContainer {
+  position: absolute;
+  top: 14rem;
+  right: 13rem;
+  z-index: 2;
+  padding: 4rem 7rem;
+  border-radius: 10rem;
+  border: 1rem solid var(--brand-light);
+  background: var(--brand-lightest);
+  color: var(--brand-color);
+
+  span {
+    font-size: 9rem;
+    font-weight: 700;
+    line-height: 7rem;
+  }
 }

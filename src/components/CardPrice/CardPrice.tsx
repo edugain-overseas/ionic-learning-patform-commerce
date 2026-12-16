@@ -23,19 +23,14 @@ const CardPrice: React.FC<CardPriceTypes> = ({
   return (
     <div className={styles.wrapper} onClick={handleClick}>
       <div className={styles.priceWrapper}>
-        <span className={styles.dollarSign}>€</span>
-        <div className={styles.info}>
-          <span className={styles.label}>
-            {oldPrice ? "New price" : "Price"}
-          </span>
-          <span className={styles.value}>{priceFormatter(price)}</span>
+        <div className={styles.text}>
+          <span className={styles.value}>{priceFormatter(price)}€</span>
         </div>
       </div>
       {oldPrice && (
         <div className={styles.oldPriceWrapper}>
-          <div className={styles.info}>
-            <span className={styles.label}>Old price</span>
-            <span className={styles.value}>{priceFormatter(oldPrice)}</span>
+          <div className={styles.text}>
+            <span className={styles.value}>{priceFormatter(oldPrice)}€</span>
           </div>
         </div>
       )}

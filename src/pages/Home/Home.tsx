@@ -1,14 +1,16 @@
-import { IonContent, IonPage, useIonRouter } from "@ionic/react";
+import { IonContent, IonIcon, IonPage, useIonRouter } from "@ionic/react";
 import { useUser } from "../../context/UserContext";
-import Header from "../../components/Header/Header";
-import HomeHero from "../../components/HomeHero/HomeHero";
-import HomeSearch from "../../components/HomeSearch/HomeSearch";
-import Auth from "../../components/Auth/Auth";
+import { useHistory, useLocation } from "react-router";
+import { useCallback, useEffect, useState } from "react";
+import { useAuthUi } from "../../context/AuthUIContext";
 import {
   CategoryType,
   CourseType,
   useCourses,
 } from "../../context/CoursesContext";
+import { useObserver } from "../../hooks/useObserver";
+import Header from "../../components/Header/Header";
+import HomeHero from "../../components/HomeHero/HomeHero";
 import HomeSliderSection from "../../components/HomeSliderSection/HomeSliderSection";
 import CategoryItem from "../../components/CategoryItem/CategoryItem";
 import CourseItem from "../../components/CourseItem/CourseItem";
@@ -16,51 +18,91 @@ import HomeStats from "../../components/HomeStats/HomeStats";
 import HomeOfferInfo from "../../components/HomeOfferInfo/HomeOfferInfo";
 import HomeFooter from "../../components/HomeFooter/HomeFooter";
 import PageRefresher from "../../components/PageRefresher/PageRefresher";
+import BottomDrawer from "../../components/BottomDrawer/BottomDrawer";
+import CommonInternalLink from "../../components/CommonInternalLink/CommonInternalLink";
+import CourseItemSkeleton from "../../components/CourseItem/CourseItemSkeleton";
+import CategoryItemSkeleton from "../../components/CategoryItem/CategoryItemSkeleton";
+import HomeCertificate from "../../components/HomeCertificate/HomeCertificate";
 import styles from "./Home.module.scss";
-import { useHistory, useLocation } from "react-router";
-import { useEffect } from "react";
-import { useAuthUi } from "../../context/AuthUIContext";
 
-const renderCategoryCard = (category: CategoryType) => {
-  return <CategoryItem category={category} />;
+const renderCategoryCard = (category: CategoryType, index: number) => {
+  return <CategoryItem category={category} index={index} />;
 };
 const renderCourseCard = (course: CourseType) => {
-  return <CourseItem course={course} />;
+  return <CourseItem course={course} variant="card" />;
 };
+const renderCategoryCardSkeleton = () => {
+  return <CategoryItemSkeleton />;
+};
+const renderCourseCardSkeleton = () => {
+  return <CourseItemSkeleton variant="card" />;
+};
+
+const SKELETON_ITEMS = Array.from({ length: 2 });
 
 export const Categories = () => {
   const categories = useCourses()?.categories;
+  const areCategories = !!categories?.length;
 
-  if (!categories) {
-    return <></>;
+  if (areCategories) {
+    return (
+      <div style={{ marginBottom: "16rem" }}>
+        <HomeSliderSection
+          title="Categories of Courses"
+          link="/courses"
+          items={categories}
+          renderItem={renderCategoryCard}
+        />
+      </div>
+    );
   }
 
   return (
-    <HomeSliderSection
-      title="Categories of Courses"
-      link="/courses"
-      items={categories}
-      renderItem={renderCategoryCard}
-    />
+    <div style={{ marginBottom: "16rem" }}>
+      <HomeSliderSection
+        title="Categories of Courses"
+        link="/courses"
+        items={SKELETON_ITEMS}
+        renderItem={renderCategoryCardSkeleton}
+      />
+    </div>
   );
 };
 
 export const Courses = () => {
   const courses = useCourses()?.courses;
+  const areCourses = !!courses?.length;
 
-  if (!courses) {
-    return <></>;
+  if (areCourses) {
+    return (
+      <div style={{ marginBottom: "16rem" }}>
+        <HomeSliderSection
+          title="Most popular Courses"
+          link="/courses"
+          linkInline={false}
+          linkText="View all courses"
+          items={courses}
+          renderItem={renderCourseCard}
+        />
+      </div>
+    );
   }
 
   return (
-    <HomeSliderSection
-      title="Most popular Courses"
-      link="/courses"
-      items={courses}
-      renderItem={renderCourseCard}
-    />
+    <div style={{ marginBottom: "16rem" }}>
+      <HomeSliderSection
+        title="Most popular Courses"
+        link="/courses"
+        linkInline={false}
+        linkText="View all courses"
+        items={SKELETON_ITEMS}
+        renderItem={renderCourseCardSkeleton}
+      />
+    </div>
   );
 };
+
+const COURSES_OBSERVER_OPTIONS: IntersectionObserverInit = { threshold: 0 };
 
 const Home: React.FC = () => {
   const isAuthShown = !useUser()?.user.accessToken;
@@ -70,6 +112,19 @@ const Home: React.FC = () => {
   const history = useHistory();
   const authUiInterface = useAuthUi();
   const modals = authUiInterface?.modals;
+
+  const [isCoursesInView, setIsCoursesInView] = useState(true);
+
+  const handleCoursesIntersect = useCallback<IntersectionObserverCallback>(
+    ([entry]) => setIsCoursesInView(entry.isIntersecting),
+    [],
+  );
+
+  const coursesRef = useObserver<HTMLDivElement>(
+    true,
+    handleCoursesIntersect,
+    COURSES_OBSERVER_OPTIONS,
+  );
 
   useEffect(() => {
     if (!isTokenInit) return;
@@ -117,36 +172,29 @@ const Home: React.FC = () => {
         >
           <PageRefresher />
 
-          <div className={styles.hero}>
-            <div className={styles.titleWrapper}>
-              <span className={styles.mainTitle}>Online learning</span>
-              <span className={styles.secondaryWrapper}>
-                is <span className={styles.pointRed}>now</span> in Your
-              </span>
-              <span className={styles.secondaryWrapper}>
-                Hands
-                <span className={styles.symbol}></span>
-              </span>
-            </div>
-            <div className={styles.benefits}>
-              <HomeHero />
-            </div>
-            <div className={styles.benefitsText}>
-              <span>
-                In our courses, you will learn the skills to understand today’s
-                economy and succeed in the modern business world.
-              </span>
-            </div>
-            <HomeSearch />
-          </div>
+          <HomeHero />
           <Categories />
-          <Courses />
+          <div ref={coursesRef}>
+            <Courses />
+          </div>
+          <HomeCertificate />
           <HomeStats />
           <HomeOfferInfo />
           <HomeFooter />
         </IonContent>
       </div>
-      <Auth containerClassname={styles.homeAuth} />
+      <BottomDrawer
+        className={styles.homeBottomDrawer}
+        hidden={isCoursesInView}
+      >
+        <div className={styles.container}>
+          <CommonInternalLink
+            to="/courses"
+            text="View all courses"
+            bgVariant="dark"
+          />
+        </div>
+      </BottomDrawer>
     </IonPage>
   );
 };

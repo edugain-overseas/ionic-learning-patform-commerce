@@ -1,0 +1,73 @@
+.homeCertificate {
+  margin-block: 32rem 27rem;
+  padding-inline: 18rem;
+
+  h3 {
+    margin: 0;
+    color: var(--ion-color-dark);
+    text-align: center;
+    font-size: 16rem;
+    font-weight: 700;
+
+    &::after {
+      content: "";
+      display: block;
+      margin: 4rem auto 10rem;
+      width: 20rem;
+      height: 3rem;
+      border-radius: 27rem;
+      background: var(--ion-color-primary);
+    }
+  }
+
+  p {
+    color: #5e6a78;
+    text-align: center;
+    font-size: 12rem;
+    font-weight: 500;
+    margin-bottom: 12rem;
+
+    b {
+      font-weight: 700;
+    }
+  }
+}
+
+.swiper {
+  margin-inline: 17rem;
+  margin-top: -20rem;
+
+  position: relative;
+
+  .imageWrapper {
+    padding: 20rem;
+  }
+
+  img {
+    display: block;
+    box-shadow: var(--custom-box-shadow-primary);
+  }
+}
+
+.bullet {
+  width: 8rem;
+  height: 3rem;
+  border-radius: 27rem;
+  background: #c0c0c0;
+
+  transition: background var(--custom-tr-time-mid) ease;
+}
+
+.bulletActive {
+  background: var(--ion-color-primary);
+}
+
+.pagination {
+  position: absolute;
+  bottom: 20rem;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+}

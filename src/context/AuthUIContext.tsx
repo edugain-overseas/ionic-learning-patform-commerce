@@ -7,15 +7,14 @@ import {
   useRef,
   useState,
 } from "react";
-import SheetModalAuto from "../components/SheetModalAuto/SheetModalAuto";
 import { useUser } from "./UserContext";
+import SheetModalAuto from "../components/SheetModalAuto/SheetModalAuto";
 import SingupForm from "../components/Auth/SingupForm";
 import LoginForm from "../components/Auth/LoginForm";
 import PasswordRecoveryForm from "../components/Auth/PasswordRecoveryForm";
 import UserActivationForm from "../components/Auth/UserActivationForm";
 import CorrectEmailForm from "../components/Auth/CorrectEmailForm";
 import NewPasswordForm from "../components/Auth/NewPasswordForm";
-import { useHistory, useLocation } from "react-router";
 
 type modalName =
   | "sing-up"

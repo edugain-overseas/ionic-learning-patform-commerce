@@ -14,6 +14,7 @@ import { useGoogleAuthInit } from "./hooks/useGoogleAuthInit";
 import { AuthUIProvider } from "./context/AuthUIContext";
 import { BillingProvider } from "./context/BillingContext";
 import { useSetupPayment } from "./hooks/useSetupPayment";
+import { ContactUiProvider } from "./context/ContactUIContext";
 import Router from "./components/Router";
 
 /* Core CSS required for Ionic components to work properly */
@@ -41,7 +42,7 @@ import "./theme/variables.css";
 setupIonicReact();
 
 const AppContent: React.FC = () => {
-  const { initPayments } = useSetupPayment();  
+  const { initPayments } = useSetupPayment();
 
   useEffect(() => {
     const initializeApp = async () => {
@@ -65,7 +66,9 @@ const AppContent: React.FC = () => {
 
   return (
     <IonReactRouter>
-      <Router />
+      <ContactUiProvider>
+        <Router />
+      </ContactUiProvider>
     </IonReactRouter>
   );
 };
@@ -74,7 +77,7 @@ const App: React.FC = () => {
   useDynamicFontSize();
   useStatusBar();
   useKeyboard();
-  useGoogleAuthInit();  
+  useGoogleAuthInit();
 
   return (
     <IonApp className="App">

@@ -29,18 +29,18 @@
   a {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 8rem;
 
     color: var(--ion-color-light);
     text-decoration: none;
 
     span {
-      font-size: 14rem;
+      font-size: 11rem;
       font-weight: 500;
     }
 
     ion-icon {
-      font-size: 32rem;
+      font-size: 20rem;
     }
   }
 }
@@ -50,5 +50,9 @@
 }
 
 .slide {
-  width: 304rem;
+  width: 252rem;
+}
+
+.sliderBlockLink {
+  margin-inline: 18rem;
 }

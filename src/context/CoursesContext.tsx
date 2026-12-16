@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { instance } from "../http/instance";
 import { useUser } from "./UserContext";
 
@@ -159,6 +165,8 @@ export interface CategoryType {
   image_path: string;
   discount?: number;
   icons: CategoryIconType[];
+  brand_icon: string;
+  brand_color: string;
 }
 
 export interface InstructionType {
@@ -179,6 +187,7 @@ interface CoursesContextType {
     general: InstructionType[];
     courses: InstructionType[];
   };
+  courseCountByCategory: Map<number, number>;
   getAllCategories: () => Promise<void>;
   getAllCourses: () => Promise<void>;
   getCourseDetailById: (courseId: string | number) => Promise<void>;
@@ -312,6 +321,14 @@ export const CoursesProvider: React.FC<CoursesProviderType> = ({
     }
   };
 
+  const courseCountByCategory = useMemo(() => {
+    const map = new Map<number, number>();
+    courses.forEach(({ category_id }) =>
+      map.set(category_id, (map.get(category_id) ?? 0) + 1),
+    );
+    return map;
+  }, [courses]);
+
   useEffect(() => {
     const getGeneralInstruction = async () => {
       try {
@@ -368,6 +385,7 @@ export const CoursesProvider: React.FC<CoursesProviderType> = ({
         courses,
         categories,
         instructions,
+        courseCountByCategory,
         getAllCategories,
         getAllCourses,
         getCourseDetailById,

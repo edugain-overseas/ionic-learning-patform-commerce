@@ -9,20 +9,15 @@ http://ionicframework.com/docs/theming/ */
   --ion-safe-area-bottom: 20px; */
   --keyboard-height: 0px;
   --tabbar-offset: calc(60rem + var(--ion-safe-area-bottom));
-  /* --ion-background-color: rgba(255, 255, 255, 0.8); */
   --ion-background-color: #faf9f9;
-  /* --ion-background-color-rgb: 0, 0, 0, 0.8; */
   --ion-background-color-rgb: 250, 249, 249;
   --ion-tab-bar-color: #fcfcfc;
 
   --custom-color-decorate: #ececec;
   --custom-color-decorate-secondary: #b7b7b7;
   --custom-color-decorate-thirdinary: #fbfbfb;
-  /* --custom-primary-lg: #760000; */
   --custom-primary-lg: #5F1314;
-  /* --custom-bg-rgba-primary: rgba(255, 255, 255, 0.9); */
   --custom-bg-rgba-primary: #fff;
-  /* --custom-bg-rgba-secondary: rgba(255, 255, 255, 0.65); */
   --custom-bg-rgba-secondary: #fff;
   --custom-bg-rgba-thirtiary: rgba(255, 255, 255, 0.45);
   --custom-bg-rgba-fourth: rgba(255, 255, 255, 0.3);
@@ -40,15 +35,13 @@ http://ionicframework.com/docs/theming/ */
   --custom-tr-time-mid: 0.2s;
   --custom-tr-time-min: 0.15s;
 
-  /* --ion-color-primary: #760000; */
   --ion-color-primary: #5F1314;
   --ion-color-primary-rgb: 208, 0, 0;
   --ion-color-primary-contrast: #fcfcfc;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #4C0B0C;
-  --ion-color-primary-tint: #4C0B0C;
+  --ion-color-primary-shade: #6c1718;
+  --ion-color-primary-tint: #4f1011;
 
-  /* --ion-color-secondary: #b34a4a; */
   --ion-color-secondary: #4C0B0C;
   --ion-color-secondary-rgb: 179, 74, 74;
   --ion-color-secondary-contrast: #ffffff;
@@ -56,7 +49,6 @@ http://ionicframework.com/docs/theming/ */
   --ion-color-secondary-shade: #9e4141;
   --ion-color-secondary-tint: #bb5c5c;
 
-  /* --ion-color-tertiary: #760000; */
   --ion-color-tertiary: #5F1314;
   --ion-color-tertiary-rgb: 153, 1, 1;
   --ion-color-tertiary-contrast: #ffffff;
@@ -85,7 +77,6 @@ http://ionicframework.com/docs/theming/ */
   --ion-color-danger-shade: #ad000d;
   --ion-color-danger-tint: #cb1a27;
 
-  /* --ion-color-light: #5d6977; */
   --ion-color-light: #37384B;
   --ion-color-light-rgb: 126, 140, 168;
   --ion-color-light-contrast: #000000;
@@ -93,12 +84,11 @@ http://ionicframework.com/docs/theming/ */
   --ion-color-light-shade: #6f7b94;
   --ion-color-light-tint: #8b98b1;
 
-  /* --ion-color-medium: #5d6977; */
   --ion-color-medium: #37384B;
   --ion-color-medium-rgb: 95, 95, 95;
   --ion-color-medium-contrast: #fefefe;
   --ion-color-medium-contrast-rgb: 255, 255, 255;
-  --ion-color-medium-shade: #545454;
+  --ion-color-medium-shade: #5f606f;
   --ion-color-medium-tint: #6f6f6f;
 
   --ion-color-dark: #37384B;
@@ -110,7 +100,6 @@ http://ionicframework.com/docs/theming/ */
 }
 
 .ios body {
-  /* --ion-toolbar-background: rgba(255, 255, 255, 0.9); */
   --ion-toolbar-background: var(--ion-background-color);
 }
 

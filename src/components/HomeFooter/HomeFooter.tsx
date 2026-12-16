@@ -102,30 +102,6 @@ const HomeFooter: FC = () => {
           >
             <IonIcon src={InstagramIcon} />
           </a>
-          {/* <a
-            href="/"
-            target="_blank"
-            rel="noreferrer noopener"
-            onClick={(e) => e.preventDefault()}
-          >
-            <IonIcon src={LinkedinIcon} />
-          </a>
-          <a
-            href="/"
-            target="_blank"
-            rel="noreferrer noopener"
-            onClick={(e) => e.preventDefault()}
-          >
-            <IonIcon src={YoutubeIcon} />
-          </a>
-          <a
-            href="/"
-            target="_blank"
-            rel="noreferrer noopener"
-            onClick={(e) => e.preventDefault()}
-          >
-            <IonIcon src={TiktokIcon} />
-          </a> */}
         </div>
         <EqualSpaceContainer
           containerClassname={`${styles.hepfulLinks} ${
