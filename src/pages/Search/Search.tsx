@@ -70,8 +70,8 @@ const Search: FC = () => {
                 </p>
                 <HomeSlider
                   items={categories}
-                  renderItem={(item: CategoryType, index: number) => (
-                    <CategoryItem category={item} index={index} />
+                  renderItem={(item: CategoryType) => (
+                    <CategoryItem category={item} />
                   )}
                 />
               </div>

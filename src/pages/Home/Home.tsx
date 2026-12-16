@@ -25,8 +25,8 @@ import CategoryItemSkeleton from "../../components/CategoryItem/CategoryItemSkel
 import HomeCertificate from "../../components/HomeCertificate/HomeCertificate";
 import styles from "./Home.module.scss";
 
-const renderCategoryCard = (category: CategoryType, index: number) => {
-  return <CategoryItem category={category} index={index} />;
+const renderCategoryCard = (category: CategoryType) => {
+  return <CategoryItem category={category} />;
 };
 const renderCourseCard = (course: CourseType) => {
   return <CourseItem course={course} variant="card" />;

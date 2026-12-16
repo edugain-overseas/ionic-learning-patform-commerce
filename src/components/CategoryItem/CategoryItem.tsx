@@ -8,10 +8,9 @@ import styles from "./CategoryItem.module.scss";
 
 interface CategoryItemTypes {
   category: CategoryType;
-  index: number;
 }
 
-const CategoryItem: React.FC<CategoryItemTypes> = ({ category, index }) => {
+const CategoryItem: React.FC<CategoryItemTypes> = ({ category }) => {
   const courseCountByCategory = useCourses()?.courseCountByCategory;
 
   const categoryCoursesCount = courseCountByCategory?.get(category.id) || 0;
